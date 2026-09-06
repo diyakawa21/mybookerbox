@@ -151,8 +151,8 @@ main { padding:20px 24px 80px; }
 .modal-star.filled { color:#f0c040; }
 .modal-body { padding:20px 24px; display:flex; flex-direction:column; gap:14px; }
 .field-group label { display:block; font-size:10px; text-transform:uppercase; letter-spacing:.08em; color:var(--text2); margin-bottom:5px; }
-.field-group input[type=text], .field-group textarea { width:100%; background:var(--bg); border:1px solid var(--border); border-radius:4px; color:#fff; font-size:14px; padding:9px 12px; outline:none; resize:vertical; transition:border-color .2s; font-family:inherit; line-height:1.5; }
-.field-group input[type=text]:focus, .field-group textarea:focus { border-color:var(--orange); }
+.field-group input[type=text], .field-group input[type=date], .field-group textarea { width:100%; background:var(--bg); border:1px solid var(--border); border-radius:4px; color:#fff; font-size:14px; padding:9px 12px; outline:none; resize:vertical; transition:border-color .2s; font-family:inherit; line-height:1.5; }
+.field-group input[type=text]:focus, .field-group input[type=date]:focus, .field-group textarea:focus { border-color:var(--orange); }
 .gr-box { background:var(--bg); border:1px solid var(--border); border-radius:4px; padding:10px 12px; font-style:italic; font-size:13px; color:var(--text2); line-height:1.6; }
 .dates-row { display:flex; gap:12px; }
 .dates-row .field-group { flex:1; }
@@ -237,8 +237,61 @@ main { padding:20px 24px 80px; }
 .empty { padding:60px 0; text-align:center; color:var(--text2); font-style:italic; font-size:18px; }
 .loading { padding:60px 0; text-align:center; color:var(--text2); font-size:11px; text-transform:uppercase; letter-spacing:.1em; }
 
+/* CURRENTLY READING SHELF */
+.reading-shelf { padding:16px 24px 0; }
+.shelf-label { font-size:10px; text-transform:uppercase; letter-spacing:.08em; color:var(--text2); margin-bottom:10px; }
+.shelf-row { display:flex; gap:12px; overflow-x:auto; padding-bottom:4px; }
+.shelf-card { flex:0 0 auto; width:220px; background:var(--bg2); border:1px solid var(--border); border-radius:6px; padding:10px; display:flex; gap:10px; }
+.shelf-cover { width:44px; height:66px; object-fit:cover; border-radius:3px; flex-shrink:0; background:var(--bg3); }
+.shelf-info { flex:1; min-width:0; }
+.shelf-title { font-size:12px; font-weight:600; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.shelf-author { font-size:10px; color:var(--text2); margin-bottom:6px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.shelf-days { font-size:9px; color:var(--text2); text-transform:uppercase; letter-spacing:.05em; margin-bottom:6px; }
+.shelf-btn { font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; background:none; border:1px solid rgba(0,224,84,.3); color:var(--green); border-radius:3px; padding:3px 8px; cursor:pointer; }
+.shelf-btn:hover { background:rgba(0,224,84,.1); }
+
+/* ADD BOOK FORM */
+.modal-simple-header { padding:20px 24px 0; font-family:"EB Garamond",serif; font-style:italic; font-size:22px; color:#fff; }
+.form-pills { display:flex; gap:8px; }
+.status-pill.chosen { box-shadow:0 0 0 1.5px #fff inset; }
+
+/* STATS VIEW */
+.stat-card { background:var(--bg2); border:1px solid var(--border); border-radius:6px; padding:16px 18px; margin-bottom:16px; }
+.stat-card-head { display:flex; justify-content:space-between; align-items:center; font-size:11px; text-transform:uppercase; letter-spacing:.07em; color:var(--text2); margin-bottom:12px; }
+.goal-edit-link { color:var(--orange); cursor:pointer; text-transform:none; letter-spacing:0; font-size:11px; }
+.goal-edit-link:hover { text-decoration:underline; }
+.goal-progress-label { font-size:20px; color:#fff; font-weight:700; margin-bottom:8px; }
+.goal-bar { height:8px; background:var(--bg3); border-radius:4px; overflow:hidden; }
+.goal-bar-fill { height:100%; background:var(--green); border-radius:4px; transition:width .3s; width:0; }
+.goal-edit-row { display:none; gap:8px; margin-top:12px; }
+.goal-edit-row input { width:100px; background:var(--bg); border:1px solid var(--border); border-radius:4px; color:#fff; padding:8px 10px; font-size:13px; }
+.month-chart { display:flex; align-items:flex-end; gap:6px; height:110px; }
+.month-bar-wrap { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; }
+.month-bar { width:100%; background:var(--orange); border-radius:2px 2px 0 0; min-height:2px; }
+.month-bar-lbl { font-size:8px; color:var(--text2); text-transform:uppercase; margin-top:4px; }
+.month-bar-count { font-size:9px; color:var(--text); margin-bottom:3px; }
+.stats-grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.genre-bar-row { margin-bottom:8px; }
+.genre-bar-lbl { display:flex; justify-content:space-between; font-size:11px; color:var(--text); margin-bottom:3px; }
+.genre-bar-track { height:5px; background:var(--bg3); border-radius:3px; overflow:hidden; }
+.genre-bar-fill { height:100%; background:var(--accent); border-radius:3px; }
+.mini-stats { display:flex; flex-direction:column; gap:10px; }
+.mini-stat-row { display:flex; justify-content:space-between; font-size:12px; color:var(--text); }
+.mini-stat-row b { color:#fff; }
+
+/* MOBILE TAB BAR */
+.mobile-tabbar { display:none; }
+
 ::-webkit-scrollbar { width:5px; } ::-webkit-scrollbar-track { background:var(--bg); } ::-webkit-scrollbar-thumb { background:var(--border); border-radius:3px; }
-@media(max-width:600px) { nav{padding:0 12px;gap:12px} .nav-links{display:none} .poster-grid{grid-template-columns:repeat(auto-fill,minmax(90px,1fr))} main{padding:16px 12px 80px} }
+@media(max-width:600px) {
+  nav{padding:0 12px;gap:12px} .nav-links{display:none} .poster-grid{grid-template-columns:repeat(auto-fill,minmax(90px,1fr))} main{padding:16px 12px 100px}
+  .stats-grid-2{grid-template-columns:1fr}
+  #journalView,#statsView{padding-bottom:100px}
+  .fab-wrap{bottom:68px}
+  .mobile-tabbar{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--bg2);border-top:1px solid var(--border);z-index:140;height:52px}
+  .mobile-tabbar .tab-btn{flex:1;background:none;border:none;color:var(--text2);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;cursor:pointer}
+  .mobile-tabbar .tab-btn.active{color:var(--orange)}
+}
 </style>
 </head>
 <body>
@@ -274,6 +327,7 @@ main { padding:20px 24px 80px; }
     <div class="nav-links">
       <div class="nav-link active" id="navLibrary" onclick="showView('library')">Library</div>
       <div class="nav-link" id="navJournal" onclick="showView('journal')">Journal</div>
+      <div class="nav-link" id="navStats" onclick="showView('stats')">Stats</div>
     </div>
     <div class="nav-search">
       <span class="nav-search-icon">&#9906;</span>
@@ -315,6 +369,11 @@ main { padding:20px 24px 80px; }
       <div class="stat-item"><div class="stat-num amber" id="sAvg">-</div><div class="stat-lbl">Avg</div></div>
     </div>
 
+    <div class="reading-shelf" id="readingShelf" style="display:none">
+      <div class="shelf-label">Currently Reading</div>
+      <div class="shelf-row" id="shelfRow"></div>
+    </div>
+
     <div class="cover-fetch-bar">
       <div class="fetch-label" id="fetchLabel" style="display:none"></div>
       <div class="fetch-progress" id="fetchProgress"><div class="fetch-progress-fill" id="fetchFill"></div></div>
@@ -346,6 +405,46 @@ main { padding:20px 24px 80px; }
     </div>
     <div id="journalFeed"></div>
   </div>
+
+  <!-- STATS -->
+  <div id="statsView" style="display:none;padding:20px 24px 80px;max-width:760px">
+    <div class="journal-header">
+      <div class="journal-title">Your Year in Reading</div>
+      <div class="journal-subtitle" id="statsYearLabel"></div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-card-head"><span>Reading goal</span><span class="goal-edit-link" onclick="toggleGoalEdit()">Edit</span></div>
+      <div class="goal-progress-label" id="goalProgressLabel"></div>
+      <div class="goal-bar"><div class="goal-bar-fill" id="goalBarFill"></div></div>
+      <div class="goal-edit-row" id="goalEditRow">
+        <input type="number" id="goalInput" min="0" max="10000" placeholder="Books this year">
+        <button class="btn btn-primary" onclick="saveGoal()">Save</button>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-card-head"><span>Books finished by month</span></div>
+      <div class="month-chart" id="monthChart"></div>
+    </div>
+
+    <div class="stats-grid-2">
+      <div class="stat-card">
+        <div class="stat-card-head"><span>Top genres</span></div>
+        <div class="genre-bars" id="genreBars"></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-head"><span>Numbers</span></div>
+        <div class="mini-stats" id="miniStats"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mobile-tabbar" id="mobileTabbar">
+    <button class="tab-btn active" data-view="library" onclick="showView('library')">Library</button>
+    <button class="tab-btn" data-view="stats" onclick="showView('stats')">Stats</button>
+    <button class="tab-btn" data-view="journal" onclick="showView('journal')">Journal</button>
+  </div>
 </div>
 
 <!-- ADD METHOD -->
@@ -359,6 +458,29 @@ main { padding:20px 24px 80px; }
       <button class="m-btn m-manual" onclick="addManually()">Enter manually</button>
     </div>
     <button class="m-cancel" onclick="closeAddMethod()">Cancel</button>
+  </div>
+</div>
+
+<!-- ADD BOOK FORM -->
+<div class="modal-overlay" id="addBookOverlay">
+  <div class="modal" style="max-width:420px">
+    <div class="modal-simple-header">Add a book</div>
+    <div class="modal-body">
+      <div class="field-group"><label>Title</label><input type="text" id="nbTitle" placeholder="Book title"></div>
+      <div class="field-group"><label>Author</label><input type="text" id="nbAuthor" placeholder="Author"></div>
+      <div class="field-group"><label>Status</label>
+        <div class="form-pills" id="nbStatusPills">
+          <span class="status-pill unread chosen" data-v="unread">Unread</span>
+          <span class="status-pill reading" data-v="reading">Reading</span>
+          <span class="status-pill read" data-v="read">Read</span>
+        </div>
+      </div>
+      <button class="owned-btn" id="nbOwnedBtn" onclick="toggleFormOwned()">Not owned</button>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeAddBookForm()">Cancel</button>
+      <button class="btn btn-primary" onclick="saveAddBookForm()">Add book</button>
+    </div>
   </div>
 </div>
 
@@ -417,7 +539,8 @@ var token=localStorage.getItem("arcave_token");
 var currentUser=localStorage.getItem("arcave_user");
 var books=[],journalEntries=[];
 var currentFilter="all",currentSearch="",currentSort="author",openIdx=null;
-var showingJournal=false;
+var currentView="library",userGoal=0;
+var nbStatus="unread",nbOwned=false,nbPrefill=null;
 var scannedBookData=null,scannerStream=null,scannerInterval=null;
 var scanCanvas=document.createElement("canvas"),scanCtx=scanCanvas.getContext("2d");
 var coverCache={};
@@ -468,8 +591,8 @@ function logout(){
 // LOAD
 function loadAll(){
   document.getElementById("posterGrid").innerHTML="<div class='loading'>Loading your library...</div>";
-  Promise.all([api("GET","/api/books"),api("GET","/api/journal")]).then(function(r){
-    books=r[0];journalEntries=r[1];
+  Promise.all([api("GET","/api/books"),api("GET","/api/journal"),api("GET","/api/auth/me")]).then(function(r){
+    books=r[0];journalEntries=r[1];userGoal=r[2].reading_goal||0;
     renderStats();renderGrid();renderJournal();populateBookSelect();
     autoFetchCovers();
   }).catch(function(e){
@@ -501,17 +624,22 @@ function autoFetchCovers(){
       if(data.items&&data.items[0]){
         var info=data.items[0].volumeInfo;
         var cover=(info.imageLinks&&(info.imageLinks.thumbnail||info.imageLinks.smallThumbnail))||"";
+        var fetchedGenre=(info.categories&&info.categories[0])||"";
+        var patch={};
         if(cover){
           cover=cover.replace("http://","https://");
           coverCache[b.id]=cover;
-          // update in books array
-          var idx=books.findIndex(function(bk){return bk.id===b.id});
-          if(idx>-1) books[idx].cover=cover;
+          patch.cover=cover;
           // update card image if visible
           var img=document.querySelector(".poster-card[data-id='"+b.id+"'] .poster-wrap img");
           if(img){img.src=cover;img.style.display="block";var ph=img.nextElementSibling;if(ph)ph.style.display="none"}
-          // save to backend silently
-          api("PATCH","/api/books/"+b.id,{cover:cover}).catch(function(){});
+        }
+        if(fetchedGenre&&!b.genre)patch.genre=fetchedGenre;
+        if(Object.keys(patch).length){
+          // update in books array and save to backend silently
+          var idx=books.findIndex(function(bk){return bk.id===b.id});
+          if(idx>-1) Object.assign(books[idx],patch);
+          api("PATCH","/api/books/"+b.id,patch).catch(function(){});
         }
       }
     }).catch(function(){}).then(function(){
@@ -527,14 +655,19 @@ function autoFetchCovers(){
 
 // VIEW
 function showView(v){
-  showingJournal=v==="journal";
-  document.getElementById("libraryView").style.display=showingJournal?"none":"block";
-  document.getElementById("journalView").style.display=showingJournal?"block":"none";
-  document.getElementById("navLibrary").classList.toggle("active",!showingJournal);
-  document.getElementById("navJournal").classList.toggle("active",showingJournal);
-  document.getElementById("fabBtn").textContent=showingJournal?"*":"+";
+  currentView=v;
+  document.getElementById("libraryView").style.display=v==="library"?"block":"none";
+  document.getElementById("journalView").style.display=v==="journal"?"block":"none";
+  document.getElementById("statsView").style.display=v==="stats"?"block":"none";
+  document.getElementById("navLibrary").classList.toggle("active",v==="library");
+  document.getElementById("navJournal").classList.toggle("active",v==="journal");
+  document.getElementById("navStats").classList.toggle("active",v==="stats");
+  document.querySelectorAll(".mobile-tabbar .tab-btn").forEach(function(b){b.classList.toggle("active",b.getAttribute("data-view")===v)});
+  document.getElementById("fabBtn").style.display=v==="stats"?"none":"flex";
+  document.getElementById("fabBtn").textContent=v==="journal"?"*":"+";
+  if(v==="stats")renderStatsView();
 }
-function fabAction(){if(showingJournal)document.getElementById("composerText").focus();else openAddMethod()}
+function fabAction(){if(currentView==="journal")document.getElementById("composerText").focus();else openAddMethod()}
 
 // FILTER/SORT
 function getFiltered(){
@@ -567,6 +700,7 @@ function renderStats(){
 
 // GRID
 function renderGrid(){
+  renderCurrentlyReading();
   var list=getFiltered();
   document.getElementById("resultCount").textContent=list.length+" book"+(list.length!==1?"s":"");
   var grid=document.getElementById("posterGrid");
@@ -625,7 +759,7 @@ function openModal(idx,isNew){
   document.getElementById("modalBody").innerHTML=
     "<div class='field-group'><label>Cover URL</label><input type='text' id='mCover' value='"+esc(imgSrc)+"' placeholder='https://...'></div>"+
     "<div class='field-group'><label>Genre</label><input type='text' id='mGenre' value='"+esc(b.genre||"")+"' placeholder='Fiction, Romance...'></div>"+
-    "<div class='dates-row'><div class='field-group'><label>Started</label><input type='text' id='mStart' value='"+esc(b.start_date||"")+"'></div><div class='field-group'><label>Finished</label><input type='text' id='mFinish' value='"+esc(b.finish_date||"")+"'></div></div>"+
+    "<div class='dates-row'><div class='field-group'><label>Started</label><input type='date' id='mStart' value='"+esc(b.start_date||"")+"'></div><div class='field-group'><label>Finished</label><input type='date' id='mFinish' value='"+esc(b.finish_date||"")+"'></div></div>"+
     "<div class='field-group'><label>Notes while reading</label><textarea id='mNotesD' rows='3'>"+esc(b.notes_during||"")+"</textarea></div>"+
     "<div class='field-group'><label>Notes after finishing</label><textarea id='mNotesA' rows='3'>"+esc(b.notes_after||"")+"</textarea></div>"+
     (gr?"<div><div style='font-size:10px;color:var(--text2);text-transform:uppercase;letter-spacing:.08em;margin-bottom:5px'>Goodreads note</div><div class='gr-box'>"+esc(gr)+"</div></div>":"");
@@ -683,19 +817,44 @@ function deleteBook(){
 // ADD
 function openAddMethod(){document.getElementById("addMethodOverlay").classList.add("open")}
 function closeAddMethod(){document.getElementById("addMethodOverlay").classList.remove("open")}
-function addManually(){closeAddMethod();openAddModal()}
-function openAddModal(){
-  var title=prompt("Book title:");if(!title)return;title=title.trim();
-  var dup=books.find(function(b){return(b.title||"").toLowerCase()===title.toLowerCase()});
+function addManually(){closeAddMethod();openAddBookForm(null)}
+
+// ADD BOOK FORM (used for manual add + confirming scanned/ISBN lookups)
+function findDuplicateBook(title,author){
+  var t=(title||"").toLowerCase(),a=(author||"").toLowerCase();
+  return books.find(function(b){return(b.title||"").toLowerCase()===t&&(b.author||"").toLowerCase()===a});
+}
+function openAddBookForm(prefill){
+  nbPrefill=prefill||null;nbStatus="unread";nbOwned=false;
+  document.getElementById("nbTitle").value=(prefill&&prefill.title)||"";
+  document.getElementById("nbAuthor").value=(prefill&&prefill.author)||"";
+  document.querySelectorAll("#nbStatusPills .status-pill").forEach(function(p){p.classList.toggle("chosen",p.getAttribute("data-v")==="unread")});
+  var ob=document.getElementById("nbOwnedBtn");ob.textContent="Not owned";ob.classList.remove("active");
+  document.getElementById("addBookOverlay").classList.add("open");
+  document.getElementById("nbTitle").focus();
+}
+function closeAddBookForm(){document.getElementById("addBookOverlay").classList.remove("open");nbPrefill=null}
+function toggleFormOwned(){
+  nbOwned=!nbOwned;
+  var b=document.getElementById("nbOwnedBtn");
+  b.textContent=nbOwned?"Owned":"Not owned";
+  b.classList.toggle("active",nbOwned);
+}
+function saveAddBookForm(){
+  var title=document.getElementById("nbTitle").value.trim();
+  if(!title){alert("Title is required");return}
+  var author=document.getElementById("nbAuthor").value.trim();
+  var dup=findDuplicateBook(title,author);
   if(dup){alert(dup.title+" is already in your library.");return}
-  var author=prompt("Author:");if(author===null)return;
-  var sc=prompt("Status: 1=Unread, 2=Reading, 3=Read","1");
-  var statMap={"1":"unread","2":"reading","3":"read"};
-  var status=statMap[(sc||"1").trim()]||"unread";
-  var oa=prompt("Do you own this book? y/n","y");
-  var owned=oa&&oa.toLowerCase().indexOf("y")>-1;
-  api("POST","/api/books",{title:title,author:author.trim(),status:status,owned:owned,read_count:status==="read"?1:0,rating:0}).then(function(nb){
+  var payload={title:title,author:author,status:nbStatus,owned:nbOwned,read_count:nbStatus==="read"?1:0,rating:0};
+  if(nbPrefill){
+    payload.pages=nbPrefill.pages||"";payload.year=nbPrefill.year||"";
+    payload.cover=nbPrefill.cover||"";payload.genre=nbPrefill.genre||"";
+  }
+  api("POST","/api/books",payload).then(function(nb){
+    if(payload.cover)coverCache[nb.id]=payload.cover;
     books.push(nb);renderStats();renderGrid();populateBookSelect();
+    closeAddBookForm();
     openModal(books.length-1,true);
   }).catch(function(e){alert("Failed: "+e.message)});
 }
@@ -756,18 +915,8 @@ function fetchISBN(isbn){
   }).catch(function(){document.getElementById("scannerLabel").textContent="Lookup failed. Try again."});
 }
 function confirmScannedBook(){
-  if(!scannedBookData)return;closeScanner();var b=scannedBookData;
-  var dup=books.find(function(bk){return(bk.title||"").toLowerCase()===b.title.toLowerCase()});
-  if(dup){alert(b.title+" is already in your library.");return}
-  var sc=prompt("Status: 1=Unread, 2=Reading, 3=Read","1");
-  var statMap={"1":"unread","2":"reading","3":"read"};
-  var status=statMap[(sc||"1").trim()]||"unread";
-  var oa=prompt("Do you own it? y/n","y");
-  var owned=oa&&oa.toLowerCase().indexOf("y")>-1;
-  api("POST","/api/books",{title:b.title,author:b.author,status:status,owned:owned,pages:b.pages,year:b.year,cover:b.cover,genre:b.genre,read_count:status==="read"?1:0,rating:0}).then(function(nb){
-    if(b.cover)coverCache[nb.id]=b.cover;
-    books.push(nb);renderStats();renderGrid();populateBookSelect();openModal(books.length-1,true);
-  }).catch(function(e){alert("Failed: "+e.message)});
+  if(!scannedBookData)return;closeScanner();
+  openAddBookForm(scannedBookData);
 }
 function addByISBN(){
   closeAddMethod();var isbn=prompt("Enter ISBN:");if(!isbn)return;
@@ -818,6 +967,135 @@ function deleteJEntry(id){
   api("DELETE","/api/journal/"+id).then(function(){journalEntries=journalEntries.filter(function(e){return e.id!==id});renderJournal()}).catch(function(e){alert(e.message)});
 }
 
+// CURRENTLY READING SHELF
+function daysSince(dateStr){
+  if(!dateStr)return null;
+  var d=new Date(dateStr);
+  if(isNaN(d.getTime()))return null;
+  var diff=Math.floor((Date.now()-d.getTime())/86400000);
+  return diff>=0?diff:null;
+}
+function renderCurrentlyReading(){
+  var shelf=document.getElementById("readingShelf");
+  var row=document.getElementById("shelfRow");
+  var list=books.filter(function(b){return b.status==="reading"});
+  if(!list.length){shelf.style.display="none";return}
+  shelf.style.display="block";
+  var html="";
+  list.forEach(function(b){
+    var imgSrc=b.cover||(coverCache[b.id]||"");
+    var d=daysSince(b.start_date);
+    html+="<div class='shelf-card'>";
+    html+=imgSrc?"<img class='shelf-cover' src='"+esc(imgSrc)+"' alt=''>":"<div class='shelf-cover'></div>";
+    html+="<div class='shelf-info'>";
+    html+="<div class='shelf-title'>"+esc(b.title)+"</div>";
+    html+="<div class='shelf-author'>"+esc(b.author)+"</div>";
+    html+="<div class='shelf-days'>"+(d!==null?"Day "+(d+1):"In progress")+"</div>";
+    html+="<button class='shelf-btn' onclick='quickMarkRead("+b.id+")'>Mark read</button>";
+    html+="</div></div>";
+  });
+  row.innerHTML=html;
+}
+function quickMarkRead(id){
+  var idx=books.findIndex(function(b){return b.id===id});if(idx<0)return;
+  var b=books[idx];
+  var today=new Date().toISOString().slice(0,10);
+  var rc=b.read_count>0?b.read_count:1;
+  api("PATCH","/api/books/"+id,{status:"read",finish_date:b.finish_date||today,read_count:rc}).then(function(u){
+    books[idx]=Object.assign({},b,u);renderStats();renderGrid();
+  }).catch(function(e){alert(e.message)});
+}
+
+// STATS VIEW
+function toggleGoalEdit(){
+  var row=document.getElementById("goalEditRow");
+  var showing=row.style.display==="flex";
+  row.style.display=showing?"none":"flex";
+  if(!showing)document.getElementById("goalInput").value=userGoal||0;
+}
+function saveGoal(){
+  var v=parseInt(document.getElementById("goalInput").value,10);
+  if(isNaN(v)||v<0){alert("Enter a valid number");return}
+  api("PATCH","/api/auth/goal",{reading_goal:v}).then(function(r){
+    userGoal=r.reading_goal;
+    document.getElementById("goalEditRow").style.display="none";
+    renderStatsView();
+  }).catch(function(e){alert(e.message)});
+}
+function computeStreaks(dates){
+  var set={};dates.forEach(function(d){set[d]=true});
+  var unique=Object.keys(set).sort();
+  if(!unique.length)return{current:0,longest:0};
+  var longest=1,run=1;
+  for(var i=1;i<unique.length;i++){
+    var prev=new Date(unique[i-1]),cur=new Date(unique[i]);
+    var diff=Math.round((cur-prev)/86400000);
+    if(diff===1){run++;longest=Math.max(longest,run)}
+    else if(diff>1){run=1}
+  }
+  var today=new Date();today.setHours(0,0,0,0);
+  var cursor=new Date(today);
+  var current=0;
+  while(set[cursor.toISOString().slice(0,10)]){current++;cursor.setDate(cursor.getDate()-1)}
+  if(current===0){
+    cursor=new Date(today);cursor.setDate(cursor.getDate()-1);
+    if(set[cursor.toISOString().slice(0,10)]){
+      current=1;cursor.setDate(cursor.getDate()-1);
+      while(set[cursor.toISOString().slice(0,10)]){current++;cursor.setDate(cursor.getDate()-1)}
+    }
+  }
+  return{current:current,longest:Math.max(longest,current)};
+}
+function renderStatsView(){
+  var year=new Date().getFullYear();
+  document.getElementById("statsYearLabel").textContent=year;
+  var finishedThisYear=books.filter(function(b){
+    if(b.status!=="read"||!b.finish_date)return false;
+    var d=new Date(b.finish_date);
+    return !isNaN(d.getTime())&&d.getFullYear()===year;
+  });
+  var goalLabel=document.getElementById("goalProgressLabel");
+  var fill=document.getElementById("goalBarFill");
+  if(userGoal>0){
+    goalLabel.textContent=finishedThisYear.length+" of "+userGoal+" books";
+    fill.style.width=Math.min(100,finishedThisYear.length/userGoal*100)+"%";
+  }else{
+    goalLabel.textContent=finishedThisYear.length+" books finished — set a goal";
+    fill.style.width="0%";
+  }
+
+  var monthNames=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var counts=new Array(12).fill(0);
+  finishedThisYear.forEach(function(b){counts[new Date(b.finish_date).getMonth()]++});
+  var maxCount=Math.max.apply(null,counts.concat([1]));
+  var mc="";
+  for(var m=0;m<12;m++){
+    var h=Math.round(counts[m]/maxCount*80);
+    mc+="<div class='month-bar-wrap'>"+(counts[m]?"<div class='month-bar-count'>"+counts[m]+"</div>":"")+"<div class='month-bar' style='height:"+Math.max(h,counts[m]?4:2)+"px'></div><div class='month-bar-lbl'>"+monthNames[m]+"</div></div>";
+  }
+  document.getElementById("monthChart").innerHTML=mc;
+
+  var genreCounts={};
+  books.forEach(function(b){var g=assignGenre(b);genreCounts[g]=(genreCounts[g]||0)+1});
+  var genres=Object.keys(genreCounts).sort(function(a,b){return genreCounts[b]-genreCounts[a]});
+  var topGenres=genres.slice(0,8);
+  var maxGenre=topGenres.length?genreCounts[topGenres[0]]:1;
+  var gb="";
+  topGenres.forEach(function(g){
+    gb+="<div class='genre-bar-row'><div class='genre-bar-lbl'><span>"+esc(g)+"</span><span>"+genreCounts[g]+"</span></div><div class='genre-bar-track'><div class='genre-bar-fill' style='width:"+(genreCounts[g]/maxGenre*100)+"%'></div></div></div>";
+  });
+  document.getElementById("genreBars").innerHTML=gb||"<div class='empty' style='padding:12px 0;font-size:13px'>No books yet</div>";
+
+  var totalPages=books.filter(function(b){return b.status==="read"}).reduce(function(s,b){return s+(parseInt(b.pages)||0)},0);
+  var journalDates=journalEntries.map(function(e){return e.created_at?e.created_at.slice(0,10):null}).filter(Boolean);
+  var streaks=computeStreaks(journalDates);
+  document.getElementById("miniStats").innerHTML=
+    "<div class='mini-stat-row'><span>Total books</span><b>"+books.length+"</b></div>"+
+    "<div class='mini-stat-row'><span>Pages read</span><b>"+totalPages.toLocaleString()+"</b></div>"+
+    "<div class='mini-stat-row'><span>Current streak</span><b>"+streaks.current+" day"+(streaks.current!==1?"s":"")+"</b></div>"+
+    "<div class='mini-stat-row'><span>Longest streak</span><b>"+streaks.longest+" day"+(streaks.longest!==1?"s":"")+"</b></div>";
+}
+
 // EXPORT
 function exportData(){
   var blob=new Blob([JSON.stringify({books:books,journal:journalEntries},null,2)],{type:"application/json"});
@@ -849,6 +1127,12 @@ document.querySelectorAll(".filter-btn").forEach(function(btn){
 document.getElementById("searchInput").addEventListener("input",function(){currentSearch=this.value.trim();renderGrid()});
 document.getElementById("sortSelect").addEventListener("change",function(){currentSort=this.value;renderGrid()});
 document.getElementById("modalOverlay").addEventListener("click",function(e){if(e.target===this)closeModal()});
+document.getElementById("addBookOverlay").addEventListener("click",function(e){if(e.target===this)closeAddBookForm()});
+document.getElementById("nbStatusPills").addEventListener("click",function(e){
+  var p=e.target.closest&&e.target.closest(".status-pill");if(!p)return;
+  nbStatus=p.getAttribute("data-v");
+  document.querySelectorAll("#nbStatusPills .status-pill").forEach(function(x){x.classList.toggle("chosen",x===p)});
+});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeModal()});
 document.getElementById("loginPass").addEventListener("keydown",function(e){if(e.key==="Enter")doLogin()});
 document.getElementById("signupEmail").addEventListener("keydown",function(e){if(e.key==="Enter")doSignup()});
