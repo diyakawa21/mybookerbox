@@ -80,6 +80,8 @@ nav { background:var(--bg2); border-bottom:1px solid var(--border); height:52px;
 .fetch-progress.active { display:block; }
 .fetch-progress-fill { height:100%; background:var(--orange); transition:width .3s; width:0; border-radius:1px; }
 .fetch-label { font-size:10px; color:var(--text2); text-transform:uppercase; letter-spacing:.06em; margin-bottom:4px; }
+.fetch-retry-btn { margin-top:8px; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; background:none; border:1px solid var(--border); color:var(--text2); padding:5px 12px; border-radius:3px; cursor:pointer; }
+.fetch-retry-btn:hover { color:#fff; border-color:var(--text2); }
 
 /* GRID */
 main { padding:20px 24px 80px; }
@@ -377,6 +379,7 @@ main { padding:20px 24px 80px; }
     <div class="cover-fetch-bar">
       <div class="fetch-label" id="fetchLabel" style="display:none"></div>
       <div class="fetch-progress" id="fetchProgress"><div class="fetch-progress-fill" id="fetchFill"></div></div>
+      <button class="fetch-retry-btn" id="fetchRetryBtn" style="display:none" onclick="autoFetchCovers(true)">Retry missing covers</button>
     </div>
 
     <main>
@@ -520,6 +523,14 @@ main { padding:20px 24px 80px; }
 
 <script>
 var API = "https://arcave21.up.railway.app";
+// Optional Google Books API key — without one, cover/ISBN lookups share
+// Google's public anonymous quota with every other unauthenticated caller,
+// which can run dry. Get a free key (see README) and paste it here.
+var GOOGLE_BOOKS_KEY = "AIzaSyCr17Kt4RVEWZFFPu8uOOKS-GGIjxQkUz8";
+function gbFetch(query){
+  var key=GOOGLE_BOOKS_KEY?"&key="+encodeURIComponent(GOOGLE_BOOKS_KEY):"";
+  return fetch("https://www.googleapis.com/books/v1/volumes?q="+query+"&maxResults=1"+key).then(function(r){return r.json()});
+}
 var GENRE_RULES = {"Classic Literature": ["kafka", "camus", "dostoevsky", "tolstoy", "dickens", "austen", "bronte", "woolf", "orwell", "fitzgerald", "steinbeck", "hemingway", "wilde", "hugo", "chekhov", "the stranger", "the trial", "crime and punishment", "war and peace", "anna karenina", "a happy death", "the rebel", "the first man", "the metamorphosis", "the plague", "the myth", "nausea", "albert camus", "albert camus", "franz kafka", "leo tolstoy", "fyodor dostoevsky", "george orwell", "virginia woolf", "charlotte bronte", "emily bronte", "jane austen", "charles dickens", "ernest hemingway", "f. scott fitzgerald", "john steinbeck"], "Young Adult": ["adam silvera", "they both die", "history is all", "infinity son", "cassandra clare", "mortal instruments", "city of bones", "divergent", "veronica roth", "hunger games", "suzanne collins", "maze runner", "john green", "rainbow rowell", "eleanor & park", "fangirl", "carry on", "sarah j maas", "throne of glass", "court of thorns", "kingdom of the wicked", "kerri maniscalco", "alexandra bracken", "darkest minds", "never fade", "in the afterlight", "the darkest legacy", "becky albertalli", "simon vs", "leah on the offbeat", "holly jackson", "a good girl", "as good as dead", "one of us is lying", "karen mcmanus", "e lockhart", "we were liars", "family of liars", "genuine fraud", "the upside of unrequited", "how to build a girl", "bella mackie"], "Romance": ["colleen hoover", "ugly love", "it ends with us", "november 9", "confess", "verity", "reminders of him", "heart bones", "emily henry", "beach read", "people we meet", "book lovers", "happy place", "taylor jenkins reid", "daisy jones", "seven husbands", "malibu rising", "ana huang", "twisted love", "twisted games", "twisted hate", "twisted lies", "icebreaker", "fourth wing", "iron flame", "onyx storm", "elena armas", "spanish love deception", "chloe liese", "talia hibbert", "the project", "the soulmate", "simply love", "simply yours"], "Thriller & Mystery": ["gone girl", "gillian flynn", "dark places", "sharp objects", "the woman in", "behind closed doors", "b.a. paris", "the silent patient", "alex michaelides", "the maidens", "ruth ware", "liane moriarty", "nine perfect strangers", "tana french", "girl with the dragon tattoo", "stieg larsson", "agatha christie", "and then there were none", "murder on the orient", "miss marple", "hercule poirot", "american psycho", "bret easton ellis", "less than zero", "the lying game", "one by one", "big little lies", "truly madly guilty", "what alice forgot"], "Literary Fiction": ["normal people", "beautiful world", "rooney", "kazuo ishiguro", "remains of the day", "never let me go", "the buried giant", "aravind adiga", "white tiger", "the god of small things", "arundhati roy", "haruki murakami", "norwegian wood", "kafka on the shore", "ocean vuong", "gabriel garcia marquez", "one hundred years", "isabel allende", "house of the spirits", "chimamanda", "purple hibiscus", "half of a yellow sun", "americanah", "we need to talk about kevin", "colm toibin", "orhan pamuk", "the corrections", "franzen", "zadie smith", "white teeth", "on beauty", "attachment", "swing time"], "Historical Fiction": ["all the light we cannot see", "anthony doerr", "the nightingale", "kristin hannah", "the great alone", "beneath a scarlet sky", "the alice network", "kate quinn", "the rose code", "the huntress", "geraldine brooks", "hilary mantel", "wolf hall", "bring up the bodies", "the mirror and the light", "pillars of the earth", "ken follett", "outlander", "diana gabaldon", "the name of the rose", "a gentleman in moscow", "amor towles", "the kite runner", "khaled hosseini", "a thousand splendid suns", "and the mountains", "the secret history", "donna tartt", "the goldfinch", "the little friend"], "Science Fiction": ["dune", "frank herbert", "ender", "orson scott card", "foundation", "isaac asimov", "hitchhiker", "douglas adams", "the martian", "andy weir", "project hail mary", "1984", "brave new world", "aldous huxley", "fahrenheit 451", "ray bradbury", "the handmaid", "margaret atwood", "ursula le guin", "philip k dick", "kurt vonnegut", "slaughterhouse", "cat's cradle", "the giver", "lois lowry", "neuromancer", "william gibson"], "Fantasy": ["lord of the rings", "tolkien", "the hobbit", "harry potter", "j.k. rowling", "name of the wind", "patrick rothfuss", "brandon sanderson", "mistborn", "stormlight", "wheel of time", "george r.r. martin", "game of thrones", "american gods", "neil gaiman", "good omens", "terry pratchett", "shadow and bone", "leigh bardugo", "six of crows", "crooked kingdom", "king of scars", "rule of wolves", "the cruel prince", "holly black", "folk of the air", "red rising", "pierce brown", "night circus", "erin morgenstern"], "Non-Fiction": ["sapiens", "yuval noah harari", "homo deus", "thinking fast", "daniel kahneman", "outliers", "malcolm gladwell", "blink", "tipping point", "the power of habit", "atomic habits", "james clear", "deep work", "cal newport", "educated", "tara westover", "becoming", "michelle obama", "the diary of", "anne frank", "man's search for meaning", "viktor frankl", "night", "elie wiesel", "in cold blood", "truman capote", "the immortal life", "when breath becomes air", "being mortal", "the body", "bill bryson", "a short history", "i know why the caged bird", "maya angelou"], "Psychology & Self-Help": ["the subtle art", "mark manson", "everything is f", "you are a badass", "brene brown", "daring greatly", "the power of now", "eckhart tolle", "the alchemist", "paulo coelho", "ikigai", "the 5am club", "7 habits", "stephen covey", "how to win friends", "dale carnegie", "think and grow rich", "rich dad poor dad", "the lean startup", "zero to one", "i want to die but", "baek se-hee", "the midnight library", "matt haig", "reasons to stay alive", "lost connections", "what happened to you", "bruce perry", "the body keeps", "van der kolk", "influence", "dale carnegie", "mindset", "carol dweck", "grit", "angela duckworth"], "Poetry & Essays": ["rupi kaur", "milk and honey", "the sun and her flowers", "home body", "lang leav", "love and misadventure", "rumi", "pablo neruda", "sylvia plath", "the bell jar", "ariel", "mary oliver", "ocean vuong", "night sky with exit wounds", "richard siken", "crush"], "Horror & Dark Fiction": ["stephen king", "the shining", "pet sematary", "misery", "carrie", "shirley jackson", "haunting of hill", "we have always lived", "edgar allan poe", "lovecraft", "dracula", "bram stoker", "frankenstein", "mary shelley", "cursed bunny", "bora chung"], "Graphic Novel & Manga": ["watchmen", "alan moore", "v for vendetta", "neil gaiman sandman", "maus", "art spiegelman", "persepolis", "marjane satrapi", "fun home", "alison bechdel", "saga", "brian k vaughan"]};
 var PALETTES = ["pp-0","pp-1","pp-2","pp-3","pp-4","pp-5","pp-6","pp-7","pp-8","pp-9"];
 
@@ -602,12 +613,40 @@ function loadAll(){
 }
 
 // AUTO-FETCH COVERS
-function autoFetchCovers(){
-  var missing=books.filter(function(b){return !b.cover&&!coverCache[b.id]});
-  if(!missing.length)return;
+var coverFetchAttempted={}; // book id -> tried this session (skipped on auto-run, retried on manual "Retry")
+function extractBookInfo(data){
+  if(!data||!data.items||!data.items[0])return null;
+  var info=data.items[0].volumeInfo;
+  var cover=(info.imageLinks&&(info.imageLinks.thumbnail||info.imageLinks.smallThumbnail))||"";
+  if(cover)cover=cover.replace("http://","https://");
+  var genre=(info.categories&&info.categories[0])||"";
+  if(!cover&&!genre)return null;
+  return{cover:cover,genre:genre};
+}
+function lookupBookCover(b){
+  // try a precise field-restricted search first, then fall back to a loose
+  // free-text search for titles/authors Google's field search doesn't match
+  var precise="intitle:"+encodeURIComponent(b.title||"")+(b.author?"+inauthor:"+encodeURIComponent(b.author):"");
+  return gbFetch(precise).then(function(data){
+    var found=extractBookInfo(data);
+    if(found)return found;
+    var loose=encodeURIComponent((b.title||"")+" "+(b.author||""));
+    return gbFetch(loose).then(extractBookInfo);
+  }).catch(function(){return null});
+}
+function updateCoverRetryBtn(){
+  var stillMissing=books.filter(function(b){return !b.cover&&!coverCache[b.id]}).length;
+  var btn=document.getElementById("fetchRetryBtn");
+  if(stillMissing>0){btn.style.display="inline-block";btn.textContent="Retry "+stillMissing+" missing cover"+(stillMissing!==1?"s":"")}
+  else btn.style.display="none";
+}
+function autoFetchCovers(force){
+  var missing=books.filter(function(b){return !b.cover&&!coverCache[b.id]&&(force||!coverFetchAttempted[b.id])});
+  if(!missing.length){updateCoverRetryBtn();return}
   var label=document.getElementById("fetchLabel");
   var progress=document.getElementById("fetchProgress");
   var fill=document.getElementById("fetchFill");
+  document.getElementById("fetchRetryBtn").style.display="none";
   label.style.display="block";
   progress.classList.add("active");
   var total=missing.length,done=0;
@@ -616,25 +655,22 @@ function autoFetchCovers(){
   function fetchNext(i){
     if(i>=missing.length){
       label.style.display="none";progress.classList.remove("active");
+      updateCoverRetryBtn();
       return;
     }
     var b=missing[i];
-    var query=encodeURIComponent((b.title||"")+" "+(b.author||""));
-    fetch("https://www.googleapis.com/books/v1/volumes?q="+query+"&maxResults=1").then(function(r){return r.json()}).then(function(data){
-      if(data.items&&data.items[0]){
-        var info=data.items[0].volumeInfo;
-        var cover=(info.imageLinks&&(info.imageLinks.thumbnail||info.imageLinks.smallThumbnail))||"";
-        var fetchedGenre=(info.categories&&info.categories[0])||"";
+    coverFetchAttempted[b.id]=true;
+    lookupBookCover(b).then(function(found){
+      if(found){
         var patch={};
-        if(cover){
-          cover=cover.replace("http://","https://");
-          coverCache[b.id]=cover;
-          patch.cover=cover;
+        if(found.cover){
+          coverCache[b.id]=found.cover;
+          patch.cover=found.cover;
           // update card image if visible
           var img=document.querySelector(".poster-card[data-id='"+b.id+"'] .poster-wrap img");
-          if(img){img.src=cover;img.style.display="block";var ph=img.nextElementSibling;if(ph)ph.style.display="none"}
+          if(img){img.src=found.cover;img.style.display="block";var ph=img.nextElementSibling;if(ph)ph.style.display="none"}
         }
-        if(fetchedGenre&&!b.genre)patch.genre=fetchedGenre;
+        if(found.genre&&!b.genre)patch.genre=found.genre;
         if(Object.keys(patch).length){
           // update in books array and save to backend silently
           var idx=books.findIndex(function(bk){return bk.id===b.id});
@@ -642,7 +678,7 @@ function autoFetchCovers(){
           api("PATCH","/api/books/"+b.id,patch).catch(function(){});
         }
       }
-    }).catch(function(){}).then(function(){
+    }).then(function(){
       done++;
       fill.style.width=(done/total*100)+"%";
       label.textContent="Fetching covers... "+done+"/"+total;
@@ -902,7 +938,7 @@ function onBarcodeDetected(isbn){
 }
 function fetchISBN(isbn){
   isbn=isbn.replace(/[^0-9X]/gi,"");
-  fetch("https://www.googleapis.com/books/v1/volumes?q=isbn:"+isbn).then(function(r){return r.json()}).then(function(data){
+  gbFetch("isbn:"+isbn).then(function(data){
     if(!data.items||!data.items.length){document.getElementById("scannerLabel").textContent="Not found. Try again.";if(scannerStream)scannerInterval=setInterval(function(){scanFrame(document.getElementById("scannerVideo"))},300);return}
     var info=data.items[0].volumeInfo;
     scannedBookData={title:info.title||"",author:(info.authors&&info.authors[0])||"",pages:String(info.pageCount||""),year:info.publishedDate?info.publishedDate.substring(0,4):"",cover:((info.imageLinks&&(info.imageLinks.thumbnail||info.imageLinks.smallThumbnail))||"").replace("http://","https://"),genre:(info.categories&&info.categories[0])||""};
