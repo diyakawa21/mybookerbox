@@ -235,6 +235,10 @@ main { padding:20px 24px 80px; }
 .scanner-label { margin-top:20px; font-size:12px; color:var(--text); text-transform:uppercase; letter-spacing:.1em; }
 .scanner-close-btn { margin-top:14px; font-size:11px; background:none; border:1px solid var(--border); border-radius:3px; color:var(--text2); padding:6px 16px; cursor:pointer; }
 .scanner-close-btn:hover { border-color:var(--text); color:#fff; }
+.scan-location-bar { margin-top:16px; display:flex; align-items:center; gap:8px; background:rgba(20,24,28,.85); padding:8px 14px; border-radius:20px; }
+.scan-location-bar label { font-size:10px; color:var(--text2); text-transform:uppercase; letter-spacing:.05em; white-space:nowrap; }
+.scan-location-bar input { background:none; border:none; border-bottom:1px solid rgba(255,255,255,.3); color:#fff; font-size:12px; padding:2px 4px; outline:none; width:140px; }
+.scan-tally { margin-top:10px; font-size:11px; color:var(--green); text-transform:uppercase; letter-spacing:.06em; font-weight:700; }
 .book-preview { background:var(--bg2); border:1px solid var(--border); border-radius:8px; padding:16px; max-width:380px; width:90%; margin-top:16px; display:none; }
 .book-preview.show { display:flex; gap:12px; }
 .preview-cover { width:56px; height:84px; object-fit:cover; border-radius:3px; flex-shrink:0; }
@@ -523,19 +527,24 @@ main { padding:20px 24px 80px; }
 <div class="scanner-overlay" id="scannerOverlay">
   <video class="scanner-video" id="scannerVideo" playsinline autoplay muted></video>
   <div class="scanner-frame"><div class="scanner-line"></div></div>
+  <div class="scan-location-bar">
+    <label>Location for this batch</label>
+    <input type="text" id="scanLocation" list="locationOptions" placeholder="e.g. My Room">
+  </div>
+  <div class="scan-tally" id="scanTally" style="display:none">Added <span id="scanCount">0</span> book(s)</div>
   <div class="book-preview" id="bookPreview">
     <img class="preview-cover" id="previewCover" src="" alt="" style="display:none">
     <div class="preview-info">
       <div class="preview-title" id="previewTitle"></div>
       <div class="preview-author" id="previewAuthor"></div>
       <div class="preview-btns">
-        <button class="btn btn-primary" onclick="confirmScannedBook()">Add</button>
+        <button class="btn btn-primary" onclick="confirmScannedBook()">Add &amp; Scan Next</button>
         <button class="btn btn-ghost" onclick="resetScanner()">Scan again</button>
       </div>
     </div>
   </div>
   <div class="scanner-label" id="scannerLabel">Point camera at the barcode</div>
-  <button class="scanner-close-btn" onclick="closeScanner()">Cancel</button>
+  <button class="scanner-close-btn" onclick="closeScanner()">Done</button>
 </div>
 
 <!-- MODAL -->
@@ -586,7 +595,7 @@ var currentFilter="all",currentSearch="",currentSort="author",openIdx=null;
 var currentView="library",userGoal=0;
 var nbStatus="unread",nbOwned=false,nbPrefill=null;
 var selectionMode=false,selectedIds={};
-var scannedBookData=null,scannerStream=null,scannerInterval=null;
+var scannedBookData=null,scannerStream=null,scannerInterval=null,scanCount=0;
 var scanCanvas=document.createElement("canvas"),scanCtx=scanCanvas.getContext("2d");
 var coverCache={};
 
@@ -1009,6 +1018,10 @@ function openScanner(){
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){alert("Camera not available. Use Type ISBN instead.");return}
   document.getElementById("scannerOverlay").classList.add("open");
   scannedBookData=null;
+  scanCount=0;
+  document.getElementById("scanCount").textContent="0";
+  document.getElementById("scanTally").style.display="none";
+  document.getElementById("scanLocation").value=localStorage.getItem("arcave_last_scan_location")||"";
   document.getElementById("bookPreview").classList.remove("show");
   document.getElementById("scannerLabel").textContent="Point camera at the barcode";
   navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}}).then(function(stream){
@@ -1059,8 +1072,32 @@ function fetchISBN(isbn){
   }).catch(function(){document.getElementById("scannerLabel").textContent="Lookup failed. Try again."});
 }
 function confirmScannedBook(){
-  if(!scannedBookData)return;closeScanner();
-  openAddBookForm(scannedBookData);
+  if(!scannedBookData)return;
+  var b=scannedBookData;
+  var dup=findDuplicateBook(b.title,b.author);
+  if(dup){
+    document.getElementById("scannerLabel").textContent=b.title+" is already in your library.";
+    document.getElementById("bookPreview").classList.remove("show");
+    setTimeout(resetScanner,1400);
+    return;
+  }
+  var location=document.getElementById("scanLocation").value.trim();
+  if(location)localStorage.setItem("arcave_last_scan_location",location);
+  var payload={title:b.title,author:b.author,status:"unread",owned:true,pages:b.pages||"",year:b.year||"",cover:b.cover||"",genre:b.genre||"",location:location,read_count:0,rating:0};
+  api("POST","/api/books",payload).then(function(nb){
+    if(payload.cover)coverCache[nb.id]=payload.cover;
+    books.push(nb);renderStats();renderGrid();populateBookSelect();updateLocationOptions();
+    scanCount++;
+    document.getElementById("scanCount").textContent=scanCount;
+    document.getElementById("scanTally").style.display="block";
+    document.getElementById("scannerLabel").textContent="Added ✓";
+    document.getElementById("bookPreview").classList.remove("show");
+    setTimeout(resetScanner,600);
+  }).catch(function(e){
+    document.getElementById("scannerLabel").textContent="Failed: "+e.message;
+    document.getElementById("bookPreview").classList.remove("show");
+    setTimeout(resetScanner,1400);
+  });
 }
 function addByISBN(){
   closeAddMethod();var isbn=prompt("Enter ISBN:");if(!isbn)return;
@@ -1266,9 +1303,9 @@ document.getElementById("posterGrid").addEventListener("click",function(e){
   }
   if(card)openModal(parseInt(card.getAttribute("data-i")));
 });
-document.querySelectorAll(".filter-btn").forEach(function(btn){
+document.querySelectorAll(".filter-btn[data-filter]").forEach(function(btn){
   btn.addEventListener("click",function(){
-    document.querySelectorAll(".filter-btn").forEach(function(b){b.classList.remove("active")});
+    document.querySelectorAll(".filter-btn[data-filter]").forEach(function(b){b.classList.remove("active")});
     btn.classList.add("active");currentFilter=btn.getAttribute("data-filter");renderGrid();
   });
 });
